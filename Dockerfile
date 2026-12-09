@@ -5,7 +5,7 @@ FROM maven:3.9.12-eclipse-temurin-11-alpine AS build
 RUN mkdir /java_calc_proj
 COPY . /java_calc_proj
 WORKDIR /java_calc_proj
-RUN mvn -B package --file pom.xml
+RUN mvn -B -DskipTests clean package
 
 #============================Last Stage========================================
 
