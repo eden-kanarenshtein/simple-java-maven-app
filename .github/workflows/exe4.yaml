@@ -35,16 +35,6 @@ jobs:
         main_branch: AWS-Infrastructure
         create_tag: true
 
-    - name: Set up JDK 21
-      uses: actions/setup-java@v4
-      with:
-        java-version: '21'
-        distribution: 'temurin'
-        cache: maven
-        
-    - name: Build with Maven
-      run: mvn -B package --file pom.xml
-    
     - name: Build image
       uses: docker/build-push-action@v2
       with:
@@ -52,7 +42,6 @@ jobs:
         tags: "${{ env.ECR_REPOSITORY }}:${{ env.IMAGE_TAG }}"
         context: .
       env:
-        #ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
         ECR_REPOSITORY: java-hello-world
         IMAGE_TAG: ${{ steps.calculate-version.outputs.version-string }}
 
@@ -64,7 +53,6 @@ jobs:
         local-image: ${{ env.ECR_REPOSITORY }}:${{ env.IMAGE_TAG }}
         image: ${{ env.ECR_REPOSITORY }}:${{ env.IMAGE_TAG }}, ${{ env.ECR_REPOSITORY }}:latest
       env:
-        #ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
         ECR_REPOSITORY: java-hello-world
         IMAGE_TAG: ${{ steps.calculate-version.outputs.version-string }}
         
@@ -92,5 +80,5 @@ jobs:
 
     - name: Test
       run: |
-        if [[ -z $(docker logs my-container) ]]; then return 1; fi
+        if [[ $(docker logs my-container) == "Hello World!\n" ]]; then return 1; fi
       
