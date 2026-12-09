@@ -1,6 +1,6 @@
 #============================Maven Build Stage=================================
 
-FROM maven:3.9.12-eclipse-temurin-11-alpine AS build
+FROM maven:3.9.12-eclipse-temurin-21-alpine AS build
 
 RUN mkdir /java_calc_proj
 COPY . /java_calc_proj
